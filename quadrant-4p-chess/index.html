@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Quadrant — 4-Player Chess Arena</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Rajdhani:wght@500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="app">
+
+    <!-- ===== Top bar ===== -->
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark">♛</span>
+        <span class="brand-text">QUADRANT<span class="brand-sub">4-PLAYER CHESS ARENA</span></span>
+      </div>
+      <div class="turn-strip" id="turnStrip"></div>
+      <div class="topbar-actions">
+        <button class="btn btn-ghost" id="btnSettings">Setup</button>
+      </div>
+    </header>
+
+    <!-- ===== Main layout ===== -->
+    <main class="layout">
+
+      <!-- Left panel: kingdoms & captured pieces -->
+      <aside class="panel panel-left">
+        <h2 class="panel-title">Kingdoms</h2>
+        <div id="kingdomCards" class="kingdom-cards"></div>
+
+        <h2 class="panel-title">Captured</h2>
+        <div id="capturedPanel" class="captured-panel"></div>
+      </aside>
+
+      <!-- Center: the board -->
+      <section class="board-stage">
+        <div class="status-banner" id="statusBanner">Set up a match to begin</div>
+        <div class="board-wrap">
+          <div class="board" id="board"></div>
+          <div class="board-glow"></div>
+        </div>
+        <div class="controls-row">
+          <button class="btn btn-primary" id="btnNewGame">New Game</button>
+          <button class="btn" id="btnRestart">Restart</button>
+          <button class="btn" id="btnUndo">Undo</button>
+          <label class="autoplay-toggle">
+            <input type="checkbox" id="chkAutoplay" />
+            Auto-play AI
+          </label>
+        </div>
+      </section>
+
+      <!-- Right panel: move history -->
+      <aside class="panel panel-right">
+        <h2 class="panel-title">Move History</h2>
+        <div id="historyPanel" class="history-panel"></div>
+      </aside>
+
+    </main>
+  </div>
+
+  <!-- ===== Setup modal ===== -->
+  <div class="modal-overlay" id="setupOverlay">
+    <div class="modal">
+      <h2>Configure Match</h2>
+      <p class="modal-sub">Assign each kingdom to a human player or an AI difficulty.</p>
+      <div class="setup-grid" id="setupGrid"></div>
+      <div class="modal-actions">
+        <button class="btn btn-primary" id="btnStartMatch">Begin Battle</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== Game over modal ===== -->
+  <div class="modal-overlay" id="gameOverOverlay">
+    <div class="modal modal-gameover">
+      <div class="trophy">♛</div>
+      <h2 id="gameOverTitle">Victory</h2>
+      <p id="gameOverSub" class="modal-sub"></p>
+      <div class="modal-actions">
+        <button class="btn btn-primary" id="btnPlayAgain">Play Again</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast for transient messages (check, captures, etc.) -->
+  <div class="toast" id="toast"></div>
+
+  <script src="utils.js"></script>
+  <script src="pieces.js"></script>
+  <script src="board.js"></script>
+  <script src="game.js"></script>
+  <script src="ai.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
